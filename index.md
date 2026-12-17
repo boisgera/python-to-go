@@ -374,21 +374,32 @@ func GetDuration(year int) int {
 
 ---
 
-(with the go interpreter/REPL [yaegi](https://github.com/traefik/yaegi))
+```go
+package main
 
+import "fmt"
+
+func main() {
+	s := []int{1, 2, 4}
+	fmt.Println(s[0])
+	s = append(s, 8)
+	fmt.Println(s)
+	for i, n := range s {
+		fmt.Println(i, n)
+	}
+}
 ```
-> s := []int{1, 2, 4}
-: [1 2 4]
-> s[0]
-: 1
-> s = append(s, 8)
-: [1 2 4 8]
-> for i, n := range s { println(i, n) }
+
+---
+
+```bash
+$ go run app.go
+1
+[1 2 4 8]
 0 1
 1 2
 2 4
 3 8
-: [1 2 4 8]
 ```
 
 ---
@@ -412,21 +423,34 @@ c 3
 
 ---
 
+```go
+package main
+
+import "fmt"
+
+func main() {
+	m := map[string]int{"a": 1, "b": 2}
+	fmt.Println(m["a"])
+	m["c"] = 3
+	fmt.Println(m)
+	for k, v := range m {
+		fmt.Println(k, v)
+	}
+}
 ```
-> m := map[string]int{"a": 1, "b": 2}
-: map[a:1 b:2]
-> m["a"]
-: 1
-> m["c"] = 3
-: 0
-> m
-: map[a:1 b:2 c:3]
-> for k, v := range m { println(k, v) }
+
+---
+
+```bash
+$ go run app.go
+1
+map[a:1 b:2 c:3]
 a 1
 b 2
 c 3
-: map[a:1 b:2 c:3]
 ```
+
+ℹ️ The iteration order of a map is not specified
 ---
 
 # 🐍 Objects $\to$ 🦫 Structs
