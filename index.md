@@ -356,24 +356,6 @@ func GetDuration(year int) int {
 
 # 🐍 Lists $\to$ 🦫 Slices
 
-```
->>> l = [1, 2, 4]
->>> l[0]
-1
->>> l.append(8)
->>> l
-[1, 2, 4, 8]
->>> for i, n in enumerate(l):
-...     print(i, n)
-... 
-0 1
-1 2
-2 4
-3 8   
-```
-
----
-
 ```go
 package main
 
@@ -392,8 +374,9 @@ func main() {
 
 ---
 
-```bash
-$ go run app.go
+Output
+
+```
 1
 [1 2 4 8]
 0 1
@@ -405,23 +388,6 @@ $ go run app.go
 ---
 
 # 🐍 Dicts $\to$ 🦫 Maps
-
-```
->>> d = {"a": 1, "b": 2}
->>> d["a"]
-1
->>> d["c"] = 3
->>> d
-{'a': 1, 'b': 2, 'c': 3}
->>> for k, v in d.items():
-...     print(k, v)
-... 
-a 1
-b 2
-c 3
-```
-
----
 
 ```go
 package main
@@ -441,8 +407,9 @@ func main() {
 
 ---
 
-```bash
-$ go run app.go
+Output
+
+```
 1
 map[a:1 b:2 c:3]
 a 1
@@ -451,6 +418,7 @@ c 3
 ```
 
 ℹ️ The iteration order of a map is not specified
+
 ---
 
 # 🐍 Objects $\to$ 🦫 Structs
@@ -495,13 +463,13 @@ def main():
 package main
 
 type Person struct {
-	Name string
+	name string
 	Year int
 }
 
 func main() {
-	rob := Person{Name: "Robert Pike", Year: 1956}
-	println(rob.Name)
+	rob := Person{name: "Robert Pike", Year: 1956}
+	println(rob.name)
 	println(rob.Year)
 }
 ```
@@ -541,8 +509,12 @@ package main
 import "time"
 
 type Person struct {
-	Name string
+	name string
 	Year int
+}
+
+func (p Person) Name() string {
+	return p.name
 }
 
 func (p Person) Age() int {
@@ -550,8 +522,8 @@ func (p Person) Age() int {
 }
 
 func main() {
-	rob := Person{Name: "Robert Pike", Year: 1956}
-	println(rob.Name)
+	rob := Person{name: "Robert Pike", Year: 1956}
+	println(rob.Name())
 	println(rob.Year)
 	println(rob.Age())
 }
@@ -565,7 +537,7 @@ func main() {
 ...
 
 func (p Person) SetName(name string) {
-	p.Name = name
+	p.name = name
 }
 
 func (p Person) SetYear(year int) {
@@ -573,10 +545,10 @@ func (p Person) SetYear(year int) {
 }
 
 func main() {
-	rob := Person{} // ℹ️ equivalent to Person{Name: "", Year: 0}
+	rob := Person{} // ℹ️ equivalent to Person{name: "", Year: 0}
 	rob.SetName("Robert Pike")
 	rob.SetYear(1956)
-	println(rob.Name)
+	println(rob.Name())
 	println(rob.Year)
 	println(rob.Age())
 }
@@ -675,7 +647,7 @@ Output:
 
 ```go
 func (p Person) SetName(name string) {
-	p.Name = name
+	p.name = name
 }
 ```
 This method **copies** the original person to the local variable `p` of the method, then modifies this copy. 
@@ -689,7 +661,7 @@ To avoid that, provide a pointer argument instead.
 
 ```go
 func (p *Person) SetName(name string) {
-	p.Name = name
+	p.name = name
 }
 
 func (p *Person) SetYear(year int) {
@@ -700,7 +672,7 @@ func main() {
 	rob := Person{}
 	rob.SetName("Robert Pike")
 	rob.SetYear(1956)
-	println(rob.Name)
+	println(rob.Name())
 	println(rob.Year)
 	println(rob.Age())
 }
@@ -746,8 +718,12 @@ package main
 import "time"
 
 type Person struct {
-	Name string
+	name string
 	Year int
+}
+
+func (p Person) Name() string {
+	return p.name
 }
 
 func (p Person) Age() int {
@@ -755,7 +731,7 @@ func (p Person) Age() int {
 }
 
 func (p *Person) SetName(name string) {
-	p.Name = name
+	p.name = name
 }
 
 func (p *Person) SetYear(year int) {
@@ -774,7 +750,7 @@ func main() {
 	rob := Person{}
 	rob.SetName("Robert Pike")
 	rob.SetYear(1956)
-	println(rob.Name)
+	println(rob.Name())
 	println(rob.Year)
 	println(rob.Age())
 }
