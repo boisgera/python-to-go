@@ -545,7 +545,7 @@ func (p Person) SetYear(year int) {
 }
 
 func main() {
-	rob := Person{} // ℹ️ equivalent to Person{name: "", year: 0}
+	rob := Person{} // Person{name: "", year: 0}
 	rob.SetName("Robert Pike")
 	rob.SetYear(1956)
 	println(rob.Name())
@@ -804,6 +804,6 @@ Set the environment variables `GOOS` and `GOARCH`, then `go build` as usual:
 
 Try [TinyGo](https://tinygo.org/)!
 
-(Arduino, Raspberry Pi Pico, etc.)
+🔗 [Intro to TinyGo for Arduino](https://github.com/boisgera/tinygo-arduino)
 
 
