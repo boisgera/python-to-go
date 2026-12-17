@@ -604,13 +604,13 @@ c 3
 
 <span class="hljs-keyword">type</span> Person <span class="hljs-keyword">struct</span> {
 	name <span class="hljs-type">string</span>
-	Year <span class="hljs-type">int</span>
+	year <span class="hljs-type">int</span>
 }
 
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
-	rob := Person{name: <span class="hljs-string">&quot;Robert Pike&quot;</span>, Year: <span class="hljs-number">1956</span>}
+	rob := Person{name: <span class="hljs-string">&quot;Robert Pike&quot;</span>, year: <span class="hljs-number">1956</span>}
 	<span class="hljs-built_in">println</span>(rob.name)
-	<span class="hljs-built_in">println</span>(rob.Year)
+	<span class="hljs-built_in">println</span>(rob.year)
 }
 </code></pre>
 </section>
@@ -662,21 +662,25 @@ c 3
 
 <span class="hljs-keyword">type</span> Person <span class="hljs-keyword">struct</span> {
 	name <span class="hljs-type">string</span>
-	Year <span class="hljs-type">int</span>
+	year <span class="hljs-type">int</span>
 }
 
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(p Person)</span> <span class="hljs-title">Name</span><span class="hljs-params">()</span></span> <span class="hljs-type">string</span> {
 	<span class="hljs-keyword">return</span> p.name
 }
 
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(p Person)</span> <span class="hljs-title">Year</span><span class="hljs-params">()</span></span> <span class="hljs-type">int</span> {
+	<span class="hljs-keyword">return</span> p.year
+}
+
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(p Person)</span> <span class="hljs-title">Age</span><span class="hljs-params">()</span></span> <span class="hljs-type">int</span> {
-	<span class="hljs-keyword">return</span> time.Now().Year() - p.Year
+	<span class="hljs-keyword">return</span> time.Now().Year() - p.year
 }
 
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
-	rob := Person{name: <span class="hljs-string">&quot;Robert Pike&quot;</span>, Year: <span class="hljs-number">1956</span>}
+	rob := Person{name: <span class="hljs-string">&quot;Robert Pike&quot;</span>, year: <span class="hljs-number">1956</span>}
 	<span class="hljs-built_in">println</span>(rob.Name())
-	<span class="hljs-built_in">println</span>(rob.Year)
+	<span class="hljs-built_in">println</span>(rob.Year())
 	<span class="hljs-built_in">println</span>(rob.Age())
 }
 </code></pre>
@@ -689,22 +693,20 @@ c 3
 }
 ;">
 <h3 id="%F0%9F%A6%AB-go-methods-continued"><img class="emoji" draggable="false" alt="🦫" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f9ab.svg" data-marp-twemoji=""/> Go Methods (continued)</h3>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-go">...
-
-<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(p Person)</span> <span class="hljs-title">SetName</span><span class="hljs-params">(name <span class="hljs-type">string</span>)</span></span> {
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(p Person)</span> <span class="hljs-title">SetName</span><span class="hljs-params">(name <span class="hljs-type">string</span>)</span></span> {
 	p.name = name
 }
 
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(p Person)</span> <span class="hljs-title">SetYear</span><span class="hljs-params">(year <span class="hljs-type">int</span>)</span></span> {
-	p.Year = year
+	p.year = year
 }
 
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
-	rob := Person{} <span class="hljs-comment">// ℹ equivalent to Person{name: &quot;&quot;, Year: 0}</span>
+	rob := Person{} <span class="hljs-comment">// ℹ equivalent to Person{name: &quot;&quot;, year: 0}</span>
 	rob.SetName(<span class="hljs-string">&quot;Robert Pike&quot;</span>)
 	rob.SetYear(<span class="hljs-number">1956</span>)
 	<span class="hljs-built_in">println</span>(rob.Name())
-	<span class="hljs-built_in">println</span>(rob.Year)
+	<span class="hljs-built_in">println</span>(rob.Year())
 	<span class="hljs-built_in">println</span>(rob.Age())
 }
 </code></pre>
@@ -836,7 +838,7 @@ c 3
 }
 
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(p *Person)</span> <span class="hljs-title">SetYear</span><span class="hljs-params">(year <span class="hljs-type">int</span>)</span></span> {
-	p.Year = year
+	p.year = year
 }
 
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
@@ -844,7 +846,7 @@ c 3
 	rob.SetName(<span class="hljs-string">&quot;Robert Pike&quot;</span>)
 	rob.SetYear(<span class="hljs-number">1956</span>)
 	<span class="hljs-built_in">println</span>(rob.Name())
-	<span class="hljs-built_in">println</span>(rob.Year)
+	<span class="hljs-built_in">println</span>(rob.Year())
 	<span class="hljs-built_in">println</span>(rob.Age())
 }
 </code></pre>
@@ -893,15 +895,19 @@ go 1.25.1
 
 <span class="hljs-keyword">type</span> Person <span class="hljs-keyword">struct</span> {
 	name <span class="hljs-type">string</span>
-	Year <span class="hljs-type">int</span>
+	year <span class="hljs-type">int</span>
 }
 
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(p Person)</span> <span class="hljs-title">Name</span><span class="hljs-params">()</span></span> <span class="hljs-type">string</span> {
 	<span class="hljs-keyword">return</span> p.name
 }
 
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(p Person)</span> <span class="hljs-title">Year</span><span class="hljs-params">()</span></span> <span class="hljs-type">int</span> {
+	<span class="hljs-keyword">return</span> p.year
+}
+
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(p Person)</span> <span class="hljs-title">Age</span><span class="hljs-params">()</span></span> <span class="hljs-type">int</span> {
-	<span class="hljs-keyword">return</span> time.Now().Year() - p.Year
+	<span class="hljs-keyword">return</span> time.Now().Year() - p.year
 }
 
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(p *Person)</span> <span class="hljs-title">SetName</span><span class="hljs-params">(name <span class="hljs-type">string</span>)</span></span> {
@@ -909,7 +915,7 @@ go 1.25.1
 }
 
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(p *Person)</span> <span class="hljs-title">SetYear</span><span class="hljs-params">(year <span class="hljs-type">int</span>)</span></span> {
-	p.Year = year
+	p.year = year
 }
 </code></pre>
 </section>
@@ -928,7 +934,7 @@ go 1.25.1
 	rob.SetName(<span class="hljs-string">&quot;Robert Pike&quot;</span>)
 	rob.SetYear(<span class="hljs-number">1956</span>)
 	<span class="hljs-built_in">println</span>(rob.Name())
-	<span class="hljs-built_in">println</span>(rob.Year)
+	<span class="hljs-built_in">println</span>(rob.Year())
 	<span class="hljs-built_in">println</span>(rob.Age())
 }
 </code></pre>

@@ -462,13 +462,13 @@ package main
 
 type Person struct {
 	name string
-	Year int
+	year int
 }
 
 func main() {
-	rob := Person{name: "Robert Pike", Year: 1956}
+	rob := Person{name: "Robert Pike", year: 1956}
 	println(rob.name)
-	println(rob.Year)
+	println(rob.year)
 }
 ```
 
@@ -508,21 +508,25 @@ import "time"
 
 type Person struct {
 	name string
-	Year int
+	year int
 }
 
 func (p Person) Name() string {
 	return p.name
 }
 
+func (p Person) Year() int {
+	return p.year
+}
+
 func (p Person) Age() int {
-	return time.Now().Year() - p.Year
+	return time.Now().Year() - p.year
 }
 
 func main() {
-	rob := Person{name: "Robert Pike", Year: 1956}
+	rob := Person{name: "Robert Pike", year: 1956}
 	println(rob.Name())
-	println(rob.Year)
+	println(rob.Year())
 	println(rob.Age())
 }
 ```
@@ -532,22 +536,20 @@ func main() {
 ### 🦫 Go Methods (continued)
 
 ```go
-...
-
 func (p Person) SetName(name string) {
 	p.name = name
 }
 
 func (p Person) SetYear(year int) {
-	p.Year = year
+	p.year = year
 }
 
 func main() {
-	rob := Person{} // ℹ️ equivalent to Person{name: "", Year: 0}
+	rob := Person{} // ℹ️ equivalent to Person{name: "", year: 0}
 	rob.SetName("Robert Pike")
 	rob.SetYear(1956)
 	println(rob.Name())
-	println(rob.Year)
+	println(rob.Year())
 	println(rob.Age())
 }
 ```
@@ -663,7 +665,7 @@ func (p *Person) SetName(name string) {
 }
 
 func (p *Person) SetYear(year int) {
-	p.Year = year
+	p.year = year
 }
 
 func main() {
@@ -671,7 +673,7 @@ func main() {
 	rob.SetName("Robert Pike")
 	rob.SetYear(1956)
 	println(rob.Name())
-	println(rob.Year)
+	println(rob.Year())
 	println(rob.Age())
 }
 ```
@@ -717,15 +719,19 @@ import "time"
 
 type Person struct {
 	name string
-	Year int
+	year int
 }
 
 func (p Person) Name() string {
 	return p.name
 }
 
+func (p Person) Year() int {
+	return p.year
+}
+
 func (p Person) Age() int {
-	return time.Now().Year() - p.Year
+	return time.Now().Year() - p.year
 }
 
 func (p *Person) SetName(name string) {
@@ -733,7 +739,7 @@ func (p *Person) SetName(name string) {
 }
 
 func (p *Person) SetYear(year int) {
-	p.Year = year
+	p.year = year
 }
 ```
 
@@ -749,7 +755,7 @@ func main() {
 	rob.SetName("Robert Pike")
 	rob.SetYear(1956)
 	println(rob.Name())
-	println(rob.Year)
+	println(rob.Year())
 	println(rob.Age())
 }
 ```
