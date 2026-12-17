@@ -275,6 +275,8 @@ cannot use 42 (untyped int constant) as string value in assignment
 
 ### Factorial in Go
 
+Package declaration and imports
+
 ```go
 // fact.go
 package main
@@ -288,6 +290,8 @@ import (
 
 ---
 
+The `fact` function
+
 ```go
 func fact(n int) int {
 	fact_n := 1
@@ -299,6 +303,8 @@ func fact(n int) int {
 ```
 
 ---
+
+`The `main` entry point
 
 ```go
 func main() {
@@ -359,15 +365,12 @@ func GetDuration(year int) int {
 ```go
 package main
 
-import "fmt"
-
 func main() {
 	s := []int{1, 2, 4}
-	fmt.Println(s[0])
+	println(s[0])
 	s = append(s, 8)
-	fmt.Println(s)
 	for i, n := range s {
-		fmt.Println(i, n)
+		println(i, n)
 	}
 }
 ```
@@ -378,7 +381,6 @@ Output
 
 ```
 1
-[1 2 4 8]
 0 1
 1 2
 2 4
@@ -392,15 +394,12 @@ Output
 ```go
 package main
 
-import "fmt"
-
 func main() {
 	m := map[string]int{"a": 1, "b": 2}
-	fmt.Println(m["a"])
+	println(m["a"])
 	m["c"] = 3
-	fmt.Println(m)
 	for k, v := range m {
-		fmt.Println(k, v)
+		println(k, v)
 	}
 }
 ```
@@ -411,7 +410,6 @@ Output
 
 ```
 1
-map[a:1 b:2 c:3]
 a 1
 b 2
 c 3
