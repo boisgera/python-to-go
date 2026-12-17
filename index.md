@@ -3,6 +3,10 @@ marp: true
 title: From Python to Go
 author: Sébastien Boisgerault (@boisgera)
 theme: uncover
+style: |
+  pre, code {
+    tab-size: 4;
+  }
 ---
 
 # From 🐍 Python to 🦫 Go
@@ -249,10 +253,10 @@ which *feels* like dynamical typing (but isn't 😀).
 package main
 
 func main() {
-    a := "Hello world!"
-    a = "Hello gophers! 🦫"
-    a = 42
-    println(a)
+	a := "Hello world!"
+	a = "Hello gophers! 🦫"
+	a = 42
+	println(a)
 }
 ```
 
@@ -266,6 +270,48 @@ $ go build sketch.go
 ./sketch.go:6:6: 
 cannot use 42 (untyped int constant) as string value in assignment
 ```
+
+---
+
+### Factorial in Go
+
+```go
+// fact.go
+package main
+
+import (
+	"os"
+	"strconv"
+)
+
+```
+
+---
+
+```go
+func fact(n int) int {
+	fact_n := 1
+	for i := range n {
+		fact_n = fact_n * (i + 1)
+	}
+	return fact_n
+}
+```
+
+---
+
+```go
+func main() {
+	args := os.Args
+	n, err := strconv.Atoi(args[1])
+	if err != nil {
+		os.Exit(1)
+	}
+	println(fact(n))
+}
+```
+
+
 
 ---
 
@@ -302,7 +348,7 @@ def get_duration(year: int) -> int:
 import "time"
 
 func GetDuration(year int) int {
-    return time.Now().Year() - year
+	return time.Now().Year() - year
 }
 ```
 
@@ -425,14 +471,14 @@ def main():
 package main
 
 type Person struct {
-    Name string
-    Year int
+	Name string
+	Year int
 }
 
 func main() {
-    rob := Person{Name: "Robert Pike", Year: 1956}
-    println(rob.Name)
-    println(rob.Year)
+	rob := Person{Name: "Robert Pike", Year: 1956}
+	println(rob.Name)
+	println(rob.Year)
 }
 ```
 
@@ -471,19 +517,19 @@ package main
 import "time"
 
 type Person struct {
-    Name string
-    Year int
+	Name string
+	Year int
 }
 
 func (p Person) Age() int {
-    return time.Now().Year() - p.Year
+	return time.Now().Year() - p.Year
 }
 
 func main() {
-    rob := Person{Name: "Robert Pike", Year: 1956}
-    println(rob.Name)
-    println(rob.Year)
-    println(rob.Age())
+	rob := Person{Name: "Robert Pike", Year: 1956}
+	println(rob.Name)
+	println(rob.Year)
+	println(rob.Age())
 }
 ```
 
@@ -495,20 +541,20 @@ func main() {
 ...
 
 func (p Person) SetName(name string) {
-    p.Name = name
+	p.Name = name
 }
 
 func (p Person) SetYear(year int) {
-    p.Year = year
+	p.Year = year
 }
 
 func main() {
-    rob := Person{} // ℹ️ equivalent to Person{Name: "", Year: 0}
-    rob.SetName("Robert Pike")
-    rob.SetYear(1956)
-    println(rob.Name)
-    println(rob.Year)
-    println(rob.Age())
+	rob := Person{} // ℹ️ equivalent to Person{Name: "", Year: 0}
+	rob.SetName("Robert Pike")
+	rob.SetYear(1956)
+	println(rob.Name)
+	println(rob.Year)
+	println(rob.Age())
 }
 ```
 
@@ -518,7 +564,7 @@ func main() {
 $ go run app.go 
 
 0
-2025
+2026
 ```
 
 😕 Uhu?
@@ -565,10 +611,10 @@ Variables store data in a fixed location:
 package main
 
 func main() {
-    a := 1 + 1
-    println(&a)
-    a = 42
-    println(&a)
+	a := 1 + 1
+	println(&a)
+	a = 42
+	println(&a)
 }
 ```
 
@@ -587,10 +633,10 @@ We can also store content at a location
 package main
 
 func main() {
-    a := 1 + 1
-    p := &a
-    *p = 42
-    println(a)
+	a := 1 + 1
+	p := &a
+	*p = 42
+	println(a)
 }
 ```
 Output:
@@ -605,7 +651,7 @@ Output:
 
 ```go
 func (p Person) SetName(name string) {
-    p.Name = name
+	p.Name = name
 }
 ```
 This method **copies** the original person to the local variable `p` of the method, then modifies this copy. 
@@ -619,20 +665,20 @@ To avoid that, provide a pointer argument instead.
 
 ```go
 func (p *Person) SetName(name string) {
-    p.Name = name
+	p.Name = name
 }
 
 func (p *Person) SetYear(year int) {
-    p.Year = year
+	p.Year = year
 }
 
 func main() {
-    rob := Person{}
-    rob.SetName("Robert Pike")
-    rob.SetYear(1956)
-    println(rob.Name)
-    println(rob.Year)
-    println(rob.Age())
+	rob := Person{}
+	rob.SetName("Robert Pike")
+	rob.SetYear(1956)
+	println(rob.Name)
+	println(rob.Year)
+	println(rob.Age())
 }
 ```
 
@@ -645,7 +691,7 @@ func main() {
 $ go run app.go 
 Robert Pike
 1956
-69
+70
 ```
 
 # 👍
@@ -676,20 +722,20 @@ package main
 import "time"
 
 type Person struct {
-    Name string
-    Year int
+	Name string
+	Year int
 }
 
 func (p Person) Age() int {
-    return time.Now().Year() - p.Year
+	return time.Now().Year() - p.Year
 }
 
 func (p *Person) SetName(name string) {
-    p.Name = name
+	p.Name = name
 }
 
 func (p *Person) SetYear(year int) {
-    p.Year = year
+	p.Year = year
 }
 ```
 
@@ -701,12 +747,12 @@ func (p *Person) SetYear(year int) {
 package main
 
 func main() {
-    rob := Person{}
-    rob.SetName("Robert Pike")
-    rob.SetYear(1956)
-    println(rob.Name)
-    println(rob.Year)
-    println(rob.Age())
+	rob := Person{}
+	rob.SetName("Robert Pike")
+	rob.SetYear(1956)
+	println(rob.Name)
+	println(rob.Year)
+	println(rob.Age())
 }
 ```
 
@@ -725,7 +771,7 @@ $ go build
 $ ./app
 Robert Pike
 1956
-69
+70
 ```
 
 ---
